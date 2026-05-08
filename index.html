@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pregunta importante 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    max-width:520px;
+    position:relative;
+    z-index:10;
+}
+
+#texto{
+    color:#ff4d6d;
+    font-size:28px;
+    min-height:80px;
+}
+
+.buttons{
+    margin-top:30px;
+    position:relative;
+    height:140px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    position:absolute;
+    transition:0.25s;
+}
+
+#yes{ background:#4CAF50; color:white; left:20%; }
+#yes:hover{ transform:scale(1.15); }
+#no{ background:#ff4d4d; color:white; left:60%; }
+
+.hidden{ display:none; }
+
+#final{ font-size:32px; color:#ff4d6d; }
+
+/* Corazones fondo */
+.bg-heart{
+    position:fixed;
+    font-size:18px;
+    animation: float 8s linear infinite;
+    opacity:0.6;
+}
+@keyframes float{
+    0%{ transform:translateY(110vh); }
+    100%{ transform:translateY(-10vh); }
+}
+
+/* lluvia corazones y flores */
+.fall{
+    position:fixed;
+    animation: caer 5s linear forwards;
+}
+@keyframes caer{
+    0%{ transform:translateY(-10vh) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(110vh) rotate(360deg); opacity:0; }
+}
+
+/* chispas mouse */
+.spark{
+    position:fixed;
+    font-size:12px;
+    animation: spark 1s linear forwards;
+}
+@keyframes spark{
+    0%{ opacity:1; transform:scale(1); }
+    100%{ opacity:0; transform:scale(2); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div id="pregunta">
+        <h1 id="texto"></h1>
+        <div class="buttons">
+            <button id="yes">Sí 😍</button>
+            <button id="no">No 😢</button>
+        </div>
+    </div>
+    <div id="final" class="hidden"></div>
+</div>
+
+<script>
+const nombre="Ara";
+
+/* texto escribiéndose */
+const mensaje="¿Puedo continuar conociendote más mi amor? 💖";
+let i=0;
+(function escribir(){
+ if(i<mensaje.length){
+  texto.innerHTML+=mensaje.charAt(i);
+  i++; setTimeout(escribir,50);
+ }
+})();
+
+/* boton no imposible */
+document.addEventListener("mousemove",(e)=>{
+ const rect=no.getBoundingClientRect();
+ const dist=Math.hypot(e.clientX-(rect.left+rect.width/2), e.clientY-(rect.top+rect.height/2));
+ if(dist<130){
+  no.style.position="fixed";
+  no.style.left=Math.random()*(innerWidth-120)+"px";
+  no.style.top=Math.random()*(innerHeight-60)+"px";
+ }
+});
+
+/* corazones fondo */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="bg-heart";
+ h.innerHTML="💖";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},800);
+
+/* chispas mouse */
+document.addEventListener("mousemove",(e)=>{
+ let s=document.createElement("div");
+ s.className="spark";
+ s.innerHTML="✨";
+ s.style.left=e.clientX+"px";
+ s.style.top=e.clientY+"px";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),1000);
+});
+
+/* 🌸 lluvia de corazones + flores */
+const elementos=["💖","🌷","🌸","🌹"]; // lilies, hortensias, rosas
+function lluviaRomantica(){
+ setInterval(()=>{
+  let el=document.createElement("div");
+  el.className="fall";
+  el.innerHTML=elementos[Math.floor(Math.random()*elementos.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(Math.random()*30+20)+"px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+ },120);
+}
+
+/* click si */
+yes.onclick=()=>{
+ pregunta.classList.add("hidden");
+ final.classList.remove("hidden");
+ final.innerHTML=`💖 ${nombre}, sabía que dirías que sí 💖<br><br>Te amo✨`;
+ lluviaRomantica();
+}
+// 🎵 reproducir musica al primer movimiento o click
+const musica = document.getElementById("musica");
+
+function iniciarMusica(){
+    musica.play();
+    document.removeEventListener("mousemove", iniciarMusica);
+    document.removeEventListener("click", iniciarMusica);
+}
+
+document.addEventListener("mousemove", iniciarMusica);
+document.addEventListener("click", iniciarMusica);
+</script>
+
+</body>
+</html>
